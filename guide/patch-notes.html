@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kustom KAOSS patch notes</title>
+<meta name="claude:search" content="The full history of Kustom KAOSS, a touch effects app, from its first prototype on 17 December 2026 to today. Newest first, with what changed on Windows, Android and the website, and a list of what still needs trying on real devices. Dark neon look.">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#06060b;--panel:#11111a;--line:#262636;--ink:#f1f1f8;--quiet:#a3a3ba;--pink:#ff3df2;--cyan:#22e3ff;--green:#39ff88;--yellow:#ffe14a;--orange:#ff8a3d;--violet:#8f7bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(38px,8vw,68px);font-weight:850}h2{font-size:clamp(29px,5.4vw,46px);font-weight:820}h3{font-size:21px;font-weight:750}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--cyan)}img{max-width:100%;height:auto;display:block}
+b,strong{font-weight:700}ul,ol{padding-inline-start:1.2em;margin:.4em 0 1em}li{margin:.3em 0;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+.top{position:sticky;top:0;z-index:9;background:rgba(6,6,11,.94);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.top nav{display:flex;gap:16px;font-size:15px}.top nav a{color:var(--quiet);text-decoration:none;padding:10px 0}.top nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--pink)}
+.ver{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.ver button{border:0;background:none;min-height:44px;padding:0 14px;font-size:15px;color:var(--quiet)}
+.ver button[aria-pressed=true]{background:var(--pink);color:#1a0018;font-weight:750}
+section{padding:52px 0;scroll-margin-top:60px}.band{background:var(--panel)}.lead{font-size:19px;color:#d2d2e2}
+.small{font-size:14.5px;color:var(--quiet)}.shot{border-radius:14px;border:1px solid var(--line);width:100%}
+kbd{border:1px solid #44445c;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font:600 15px system-ui;background:#1b1b28;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:start;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--quiet);font-weight:600}
+.scroll{overflow-x:auto}.new{color:var(--yellow)}
+.try{border-left:0;color:var(--yellow);font-size:15px}
+footer{padding:44px 0 70px;color:var(--quiet);font-size:15px}
+html[data-v=windows] [data-for]:not([data-for~=windows]),html[data-v=android] [data-for]:not([data-for~=android]),html[data-v=web] [data-for]:not([data-for~=web]){display:none!important}
+@media(max-width:600px){section{padding:40px 0}body{font-size:16.5px}.ver{width:100%}.ver button{flex:1;padding:0 6px}.top nav{width:100%;justify-content:space-between}.top nav a{padding:6px 0}html{scroll-padding-top:124px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ver{display:none}.head{padding-top:44px;padding-bottom:20px}.head p{margin-top:18px}
+.run{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}.run div{background:var(--panel);border-radius:16px;padding:16px}.run b{display:block;font-size:clamp(30px,6vw,46px);line-height:1.05;color:var(--c)}
+.day{padding:34px 0 8px}.day h2{margin-bottom:8px}
+.rel{display:grid;grid-template-columns:190px minmax(0,1fr) 270px;gap:6px 28px;padding:26px 0;border-top:1px solid var(--line)}.rel h3{font-size:24px;margin-bottom:8px}.rel ul{margin:0}.rel .shot{align-self:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-content:start}.tags span{border-radius:9px;padding:4px 10px;font-size:14px;font-weight:700;color:#0b0b12}.w{background:var(--cyan)}.a{background:var(--green)}.s{background:var(--yellow)}.p{background:var(--violet)}
+@media(max-width:860px){.rel{grid-template-columns:minmax(0,1fr)}.rel .shot{max-width:360px;margin-top:10px}}
+@media(max-width:600px){.run{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header class="top"><div class="wrap"><nav aria-label="Guides"><a data-page="index.html">Quick guide</a><a data-page="deep.html">In depth</a><a data-page="patch-notes.html" aria-current="page">Patch notes</a></nav><div class="ver" role="group" aria-label="Version"><button data-set="windows">Windows</button><button data-set="android">Android</button><button data-set="web">Website</button></div></div></header>
+
+<main class="wrap"><div class="head"><h1>Everything that changed</h1><p class="lead">The whole story of Kustom KAOSS, newest first. It went from a first sketch to three versions in twelve days, most of it in the last two.</p>
+<div class="run"><div style="--c:var(--pink)"><b>17</b>effects, from 8 on the first evening</div><div style="--c:var(--green)"><b>13</b>Android versions</div><div style="--c:var(--cyan)"><b>3</b>places to play it</div><div style="--c:var(--yellow)"><b>7</b>pages, from 2 with sound</div></div></div>
+<div id="log"></div>
+<section id="untested"><h2>Still to be tried for real</h2><p class="lead" style="margin-top:14px">These parts are built, but have not been confirmed on the real thing.</p><ul><li>Phone remote with a real phone on real Wi-Fi</li><li>Quieting the other app on headphones, on Android</li><li>The website on a real iPhone or iPad</li><li>USB and Bluetooth inputs on the website</li><li>Auto tempo with a wide mix of real music</li><li>MIDI clock with real gear</li><li>A full Send and Return loop with real gear</li><li>The MIDI numbers in the M-VAVE FM-1 preset</li></ul></section>
+</main><footer class="wrap"><p>Play KAOSS in your browser: <a href="https://outphaze.github.io/kustom-kaoss/" target="_blank" rel="noopener">outphaze.github.io/kustom-kaoss</a></p>Dates are from the project’s own records.</footer>
+<script>
+// The version switch: ?v=windows, android or web wins, then the last choice, then a guess.
+{
+  const names = ['windows', 'android', 'web'], root = document.documentElement;
+  let v = new URLSearchParams(location.search).get('v');
+  if (!names.includes(v)) { try { v = localStorage.getItem('kaoss-guide'); } catch {} }
+  if (!names.includes(v)) v = /Android/.test(navigator.userAgent) ? 'android' : 'web';
+  const set = (n) => {
+    root.dataset.v = n;
+    for (const b of document.querySelectorAll('.ver button')) b.setAttribute('aria-pressed', b.dataset.set === n);
+    for (const a of document.querySelectorAll('a[data-page]')) a.href = a.dataset.page + (/^http/.test(a.dataset.page) ? '' : '?v=' + n) + (a.dataset.at ?? '');
+    try { localStorage.setItem('kaoss-guide', n); } catch {}
+    dispatchEvent(new CustomEvent('version', { detail: n }));
+  };
+  for (const b of document.querySelectorAll('.ver button')) b.onclick = () => set(b.dataset.set);
+  window.guide = { set, get v() { return root.dataset.v; } };
+  set(v);
+}
+</script>
+<script>
+{
+const T={w:'Windows',a:'Android',s:'Website',p:'Prototype'};
+const LOG=[['28 December 2026','Phones, a website, and ghosts',[
+['Tutorial and guide','a w s',['A tour of every page and button, offered once and then kept in the ☰ menu.','The quick guide, the in-depth guide and these notes, inside the app and on the website. The apps open them without internet.','Android 13, a new Windows build and a website update.']],
+['Android 12','a',['Tapping an item in a list no longer also touches what is under it.']],
+['Haunt, and sound both ways','a w s',['<b>Haunt</b>: ghosts play the pads that you are not touching, from gliding to possessed.','Flip is remembered for each effect.','Phone remote can send sound both ways: hear the computer on the phone, or play the phone’s music on the computer. Windows and Android only.','Android 11, a new Windows build and a website update.'],'x-haunt.webp','The Haunt panel'],
+['Flip','a w s',['Turn an effect around and one finger does the work of two. Echo pairs, frozen reverb crystals, spinning wheels and duets.','Tape stop flips into a record that you spin.','Android 10 first, then Windows and the website.'],'flip-slicer.webp','Slicer, flipped into a wheel'],
+['Phone remote and Scratch','a w s',['Effect 17: <b>Scratch</b>. Spin the pad like a record, with a second finger to cut the sound.','<b>Phone remote</b>: scan a code and play the computer from your phone, encrypted. Windows and Android only.','Choose where the sound goes on Android: speaker, headphones or Bluetooth.','Gain is now shown in dB.','Android 9, a new Windows build and a website update.'],'fx-scratch.webp','The Scratch record'],
+['Pictures that tell the truth','a s w',['Every effect’s drawing now follows the sound you really hear, cut by cut and chop by chop. Slicer came first in Android 7, all the others in Android 8.','The website got them the same morning, Windows with its next build.'],'fx-slicer.webp','Slicer with its real cuts'],
+['Windows catches up','w',['Effect editor and colors, Stack, up to four pads.','A Cutoff fader on the first page.','Drag to scroll in lists and menus.']],
+['Sampler upright','a s',['The waveform moved to the top when the phone is upright, where you can see it. Android 6 and the website.'],'tall-sampler.webp','The Sampler held upright'],
+['The website','s',['Kustom KAOSS runs in a browser, with nothing to install. The same sound engine, compiled for the web.','Play your own songs, a microphone or instrument, another browser tab, or the built-in drums.','A small player with a seek bar. Songs never leave your device.','A small fix for text that did not fit followed.'],'start.webp','The start card on the website'],
+['Upright phones','a',['Android 5: a layout for holding the phone upright. The pad stays, the controls scroll.','Level is now called Gain, and the first volume is gentler.'],'tall-kaoss.webp','KAOSS FX held upright'],
+['Stack and more pads','a',['Android 4: up to four effects on one pad, and up to four pads.'],'x-pads.webp','Four pads at once'],
+['Colors','a',['Android 3: each effect has its own colors and its own drawing.','The effect editor: move, color, remove and add effects.'],'x-editor.webp','The effect editor'],
+['Pick one app','a',['Android 2: play a single app instead of all phone audio.','Back stops and leaves. Home keeps playing.']],
+['Android, first version','a w',['KAOSS on a phone, with the same engine as Windows.','Plays YouTube Music and other apps, a microphone, or audio inputs.','If it crashes, the next start says why.','The pad can fill the whole screen, on Windows too. Windows can also run upside down.']]]],
+['27 December 2026','From controller to instrument',[
+['Living pictures','w',['The ✦ button and a moving background for each effect.','INIT and ALL, Rack on/off, and double-tap to reset.','New arpeggios: Mutate and Bounce. Stay or Move for the octave buttons.','Fixed: arpeggiator keys that did not flash right.'],'page-arp.webp','The Arp page'],
+['Five new pages','w',['<b>EQ</b> with five bands and kill switches.','<b>Mixer</b> with meters.','<b>Sampler</b> with 16 pads, eight drums and GRAB.','<b>Seq</b> with 8 patterns and a small synth.','<b>Arp</b> with scales, chords and latch.','One ☰ menu for presets and screen settings.'],'page-seq.webp','The sequencer'],
+['Eight more effects','w',['Gate, Wobble, Pan, Slicer, Reverse, Tape stop, Pitch and Vowel. Now there are 16.','A second finger does something extra on most effects.'],'fx-wobble.webp','Wobble'],
+['Send and Return','w',['Send the sound to outside gear and blend it back in. It mutes itself if it starts to squeal.']],
+['Tempo','w',['Tap, Auto and Sync, so effects land on the beat.','MIDI clock output.'],'x-tempo.webp','The tempo panel'],
+['It makes sound','w',['The <b>Input</b> button: play Spotify, a browser, any program or an audio input through KAOSS.','The first eight effects: Filter, High-pass, Echo, Reverb, Crush, Flanger, Stutter and Ring mod.','The Rack page, Wet/Dry and Hold.','A MIDI preset for the NANOCORE.'],'main-touch.webp','The KAOSS FX page as it looks today'],
+['Real touch','w',['KAOSS reads the touch screen directly over USB, so the mouse stays free while you play.']],
+['Much lighter','w',['Fixed a slowdown: resting graphics use went from about 82% to 0%, and processor use from one or two whole cores to about 1% of one.','Touching KAOSS no longer steals the keyboard from other windows.']],
+['The first Windows app','w',['Made for a 7 inch touch screen of 1024 by 600, on a screen of its own.','Can start with Windows.']]]],
+['17 December 2026','Where it began',[
+['First prototype','p',['A plan in the morning, and a page in the browser you could play with the mouse soon after.','An X/Y pad, faders, knobs and pads on four pages: KAOSS, Mixer, Knobs and Pads.','It made no sound itself. It sent MIDI, with a monitor to see the messages.','Presets to save, export and import. A first try at an M-VAVE FM-1 preset.']]]]];
+document.querySelector('#log').innerHTML=LOG.map(d=>`<section class="day"><h2>${d[1]}</h2><p class="lead">${d[0]}</p>${d[2].map(r=>`<article class="rel"><div class="tags">${r[1].split(' ').map(t=>`<span class="${t}">${T[t]}</span>`).join('')}</div><div><h3>${r[0]}</h3><ul>${r[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>${r[3]?`<img class="shot" src="img/${r[3]}" alt="${r[4]}" loading="lazy">`:''}</article>`).join('')}</section>`).join('');
+}
+</script></body></html>
